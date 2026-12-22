@@ -1,7 +1,7 @@
 # jee-demo
 
 Show-case project for [cdi-test](https://cdi-test.hilling.de): a Jakarta EE 11 application, tested with cdi-test 6
-(currently 6.0.0-RC1) without an application server.
+without an application server.
 
 ## Demoed features
 
