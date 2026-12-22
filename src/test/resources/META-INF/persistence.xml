@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<persistence version="2.0"
-             xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="
-        http://java.sun.com/xml/ns/persistence
-        http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
-    <persistence-unit name="test-persistence" transaction-type="RESOURCE_LOCAL">
-        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+<persistence version="3.2"
+             xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+    <!--
+        The unit of the tests. cdi-test uses the unit "cdi-test" for a @PersistenceContext without unitName; on the
+        server the only unit of the application ("default") is used instead.
+        JTA: each test runs in a transaction of cdi-test, and @Transactional on BookResource takes part in it.
+    -->
+    <persistence-unit name="cdi-test" transaction-type="JTA">
         <class>de.hilling.cdi.sampleapp.jpa.Book</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:test"/>
-            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
-
+            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+            <property name="hibernate.transaction.jta.platform" value="Narayana"/>
             <property name="hibernate.show_sql" value="true"/>
         </properties>
     </persistence-unit>
