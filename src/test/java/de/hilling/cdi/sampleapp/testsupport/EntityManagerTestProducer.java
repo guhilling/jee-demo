@@ -1,32 +1,22 @@
 package de.hilling.cdi.sampleapp.testsupport;
 
-import javax.enterprise.context.RequestScoped;
-import javax.enterprise.inject.Produces;
-import javax.inject.Inject;
-import javax.persistence.EntityManager;
-
-import de.hilling.junit.cdi.annotations.GlobalTestImplementation;
-import de.hilling.junit.cdi.jee.EntityManagerResourcesProvider;
-import de.hilling.junit.cdi.scope.TestSuiteScoped;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Produces;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 /**
- * Producer for EntityManagers used in cdi-test unit tests.
+ * Makes the {@link EntityManager} of the test unit injectable with {@code @Inject} in the tests.
  * <p>
- *     This should use the {@link EntityManagerResourcesProvider} to resolve {@link EntityManager}
- *     or {@link jakarta.persistence.EntityManagerFactory} (if needed) from the test persistence.xml.
+ *     cdi-test fills {@link PersistenceContext} fields itself, such as the one in
+ *     {@link de.hilling.cdi.sampleapp.service.BookService}. Without {@code unitName} it uses the unit named
+ *     {@code cdi-test} from the test persistence.xml. This producer field is only needed for {@code @Inject}.
  * </p>
  */
-@TestSuiteScoped
+@ApplicationScoped
 public class EntityManagerTestProducer {
-    @Inject
-    private EntityManagerResourcesProvider entityManagerResourcesProvider;
 
     @Produces
-    @GlobalTestImplementation
-    @RequestScoped
-    protected EntityManager provideTestEntityManager() {
-        return entityManagerResourcesProvider.resolveEntityManager("test-persistence");
-    }
-
+    @PersistenceContext
+    private EntityManager entityManager;
 }
-
